@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Group Cellular Automata Lab — Vahid Dabbaghian</title>
+<style>
+:root{color-scheme:light;--ink:#202832;--muted:#65717e;--line:#e2e6e9;--accent:#17675a;--bg:#f4f6f5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{padding:24px 32px;color:white;background:#163d36}header h1{font-size:26px;letter-spacing:-.7px;margin:0 0 5px}header p{margin:0;color:#d0e4dc;font-size:14px}header .author{margin:6px 0 8px;font-weight:650;font-size:17px;color:#fff}main{max-width:1500px;margin:auto;padding:22px;display:grid;grid-template-columns:350px 1fr;gap:22px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:20px;box-shadow:0 2px 8px #243b3010}h2{font-size:17px;margin:0 0 14px}h3{font-size:14px;margin:18px 0 7px}label{display:block;font-weight:650;font-size:13px;margin:12px 0 5px}select,input,textarea,button{font:inherit}select,input,textarea{width:100%;background:white;border:1px solid #cbd4d3;border-radius:7px;padding:9px 10px;color:var(--ink)}textarea{resize:vertical;font:14px/1.5 ui-monospace,SFMono-Regular,monospace}input:focus,textarea:focus,select:focus{outline:2px solid #a6d8ca;outline-offset:1px}small,.sub{color:var(--muted);font-size:12px}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions{display:flex;flex-wrap:wrap;gap:8px}button{border:1px solid #bdceca;background:white;border-radius:8px;padding:9px 13px;cursor:pointer;font-size:13px;font-weight:650;color:var(--accent)}button:hover{background:#eff7f4}button:disabled{opacity:.45;cursor:default}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button.primary:hover{background:#0e5045}button.full{width:100%;margin-top:16px;padding:12px}.divider{border-top:1px solid var(--line);margin:18px 0}.status{font-size:13px;padding:9px 11px;border-radius:7px;background:#eaf5ef;margin-top:12px;overflow-wrap:anywhere}.status.error{background:#fff0ed;color:#a12722}.hidden{display:none!important}.topline{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.topline h2{margin:0}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0}.metric{min-width:0;border:1px solid var(--line);border-radius:9px;padding:10px 12px}.metric span{font-size:11px;color:var(--muted);display:block}.metric strong{display:block;font-size:17px;overflow-wrap:anywhere}.viz{background:#eef1ef;border:1px solid #dce2df;border-radius:10px;display:flex;align-items:flex-start;justify-content:center;gap:18px;padding:15px;min-height:100px}.canvaswrap{min-width:0;flex:1;display:flex;justify-content:center;align-items:flex-start}canvas{display:block;image-rendering:pixelated;max-width:100%;width:auto;height:auto;max-height:75vh;object-fit:contain;cursor:crosshair}.legend{width:46px;display:flex;align-items:center;flex-direction:column;font-size:11px;color:#414a50;padding-top:1px}.gradient{width:24px;height:200px;margin:5px 0;border:1px solid #b7c0bd;background:linear-gradient(#000,#fff)}.inspector{min-height:26px;padding:7px 0;color:var(--muted);font:12px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}.after{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.info{border:1px solid var(--line);border-radius:8px;padding:12px;font-size:13px;overflow-wrap:anywhere}.info strong{display:block;margin-bottom:4px}.help{margin-top:15px}.help summary{cursor:pointer;font-weight:650}.help p{font-size:13px}.help code,code{font:12px ui-monospace,monospace;background:#eef2f0;padding:2px 4px;border-radius:3px}footer{max-width:1500px;margin:0 auto;padding:0 24px 22px;color:var(--muted);font-size:12px}@media(max-width:800px){main{grid-template-columns:1fr;padding:12px;gap:12px}header{padding:18px}header h1{font-size:23px}.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.after{grid-template-columns:1fr}.viz{gap:8px;padding:8px}.panel{padding:14px}}
+.neighbor-map{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.neighbor-chip{border:1px solid #cbd4d3;border-radius:6px;background:#f5f8f7;padding:5px 8px;text-align:center;min-width:36px;line-height:1.25}.neighbor-chip b{display:block;font-size:14px}.neighbor-chip span{display:block;font-size:11px;color:#65717e}.neighbor-chip.center{background:#17675a;border-color:#17675a;color:white}.neighbor-chip.center span{color:#e0f2ec}#neighborhoodSummary{margin-top:8px}
+.overview{max-width:1456px;margin:22px auto 0;padding:20px 24px;display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:28px;background:#fff;border:1px solid var(--line);border-radius:13px}.overview h2{margin-bottom:8px;font-size:17px}.overview p{margin:0 0 9px;font-size:14px;line-height:1.55}.overview p:last-child{margin-bottom:0}.research-reference{border-left:1px solid var(--line);padding-left:24px}.research-reference a{display:inline-block;color:var(--accent);font-weight:650;text-underline-offset:3px;font-size:14px}.doi{margin-top:6px;overflow-wrap:anywhere}@media(max-width:1500px){.overview{margin-left:22px;margin-right:22px}}@media(max-width:800px){.overview{margin:12px 12px 0;grid-template-columns:1fr;gap:16px;padding:16px}.research-reference{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:14px}}
+</style>
+</head>
+<body>
+<header><h1>Group Cellular Automata Lab</h1><p class="author">Vahid Dabbaghian</p><p>Finite permutation groups · Lexicographic ranking · Periodic cellular automata</p></header>
+<section class="overview" aria-labelledby="aboutTitle">
+<div class="overview-text">
+<h2 id="aboutTitle">About this research tool</h2>
+<p>A group cellular automaton evolves a row of group elements by applying a local update function to each element and its neighbors, with periodic boundary conditions. Starting with the elements of a finite permutation group in lexicographic order, the laboratory records their ranks at every iteration to construct a cellular automaton matrix. Mapping each rank to a color reveals the geometric patterns emerging from the interaction of group structure and the update rule.</p>
+<p>Inspired by Dabbaghian and Wu (2015), this tool extends their construction to a wider range of finite permutation groups and update functions. A Latin square contains every symbol once in each row and column; a pandiagonal Latin square also has this property on every cyclic diagonal in both directions. The paper proves pandiagonality for elementary abelian <i>p</i>-groups with <i>p</i> ≥ 5 and λ-shifted rules satisfying 1 &lt; λ &lt; <i>p</i> − 1 (Theorem 3.10). Here these properties and orbit periods are tested computationally for each experiment.</p>
+</div>
+<aside class="research-reference" aria-labelledby="referenceTitle">
+<h2 id="referenceTitle">Research reference</h2>
+<p>Vahid Dabbaghian and Tiankuang Wu (2015). <cite>Constructing Pandiagonal Latin Squares from Linear Cellular Automaton on Elementary Abelian Groups.</cite></p>
+<p><i>Journal of Combinatorial Designs</i>, 23(5), 216–228.</p>
+<a href="https://doi.org/10.1002/jcd.21414" target="_blank" rel="noopener noreferrer">Read the published paper</a>
+<div class="sub doi">DOI: 10.1002/jcd.21414</div>
+</aside>
+</section>
+<main>
+<section class="panel">
+<h2>Experiment</h2>
+<label for="preset">Group</label>
+<select id="preset"><option value="elementary">Elementary abelian (Cₚ)ᵏ</option><option value="cyclic">Cyclic Cₙ</option><option value="symmetric">Symmetric Sₙ</option><option value="dihedral">Dihedral Dₙ (order 2n)</option><option value="custom">Custom permutation generators</option></select>
+<div id="elementary" class="twocol"><div><label for="prime">Prime p</label><input id="prime" type="number" min="2" max="97" value="3"></div><div><label for="power">Exponent k</label><input id="power" type="number" min="1" max="20" value="5"></div></div>
+<div id="ordinary" class="hidden"><label for="degree">Degree n</label><input id="degree" type="number" min="2" max="64" value="5"></div>
+<div id="custom" class="hidden"><label for="customDegree">Permutation degree</label><input id="customDegree" type="number" min="1" max="64" value="3"><label for="generators">Generators (one per line)</label><textarea id="generators" rows="4">(1 2 3)
+(1 2)</textarea><small>Cycle notation, e.g. (1 2 3)(4 5), or one-line notation [2,3,1]. Disjoint cycles need no spaces between them.</small></div>
+<div class="divider"></div>
+<h2>Update rule</h2>
+<label for="ruleMode">Rule type</label><select id="ruleMode"><option value="word">Group word</option><option value="script">Custom JavaScript function (advanced)</option></select>
+<div id="neighborhoodControls">
+<div class="twocol"><div><label for="neighborhoodSize">Neighborhood size</label><select id="neighborhoodSize"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option></select></div><div><label for="leftNeighbors">Left neighbors</label><select id="leftNeighbors"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option></select></div></div>
+<div id="neighborhoodSummary" class="sub" aria-live="polite">1 left · center · 1 right</div>
+<div id="neighborhoodMap" class="neighbor-map" aria-label="Variable to offset mapping"></div>
+<small>Letters run from left to right. The emphasized letter is the center. Changing the neighborhood remaps the letters in your rule; the rule text is unchanged.</small>
+</div>
+<label for="rule">φ</label><textarea id="rule" rows="2" spellcheck="false">a * b * c^-1</textarea>
+<div id="wordhelp"><small>Use the letters shown above, or <code>g[-2]</code>, <code>g[3]</code> for any explicit offset (independent of the selected size). Use <code>^</code> for integer powers, <code>id</code> for identity, and parentheses. The legacy identity symbol <code>e</code> is accepted only when e is not a named neighbor. Use <code>*</code> between factors to avoid ambiguity.</small></div>
+<div id="scripthelp" class="hidden"><small>Write a function body returning an internal group element (zero-based ID). Helpers: <code>g(offset)</code>, <code>mul(x,y)</code>, <code>inv(x)</code>, <code>pow(x,k)</code>, <code>rank(x)</code> (1-based), <code>element(r)</code> (1-based rank), <code>order</code>, <code>e</code> (identity), <code>a,b,c</code> (fixed offsets −1, 0, +1). Script mode uses explicit offsets independently of the named neighborhood. Run only trusted, terminating code; it executes locally in this page.</small></div>
+<label for="rows">Number of rows (including initial row)</label><input id="rows" type="number" min="1" max="4096" placeholder="Group order n"><small>Leave blank to generate an n × n square. Supports up to 4096 × 4096 cells.</small>
+<label for="palette">Palette</label><select id="palette"><option value="gray">Grayscale — identity black</option><option value="reverse">Grayscale — identity white</option><option value="spectrum">Spectrum</option><option value="ocean">Ocean</option></select>
+<button class="primary full" id="run">Generate automaton</button>
+<div id="status" class="status" role="status">Ready</div>
+<details class="help"><summary>Rule and group examples</summary><p>Choose size 3, left neighbors 1, and <code>a*b*c^-1</code> for U=(1,1,−1). For size 5, left neighbors 2, <code>a*b*c*d*e^-1</code> means the product at offsets −2, −1, 0, 1, 2 with the last factor inverted. Choose size 4, left neighbors 1, for an asymmetric neighborhood −1, 0, 1, 2. <code>g[-1]^2*g[0]^-1*g[1]*g[2]^-1</code> corresponds to U=(2,−1,1,−1) over offsets −1 through 2.</p><p>Use p=5, k=2 and the default rule to explore the order-25 case. For a nonabelian example, choose S₃ or give generators <code>(1 2 3)</code> and <code>(1 2)</code>.</p><p>Permutation products compose right to left: xy acts by y first, then x. All updates are simultaneous and wrap around the row.</p><p>Safety limits: order ≤ 4096; degree ≤ 64 for explicit permutations; ≤ 4096 rows and 16,777,216 matrix cells; word exponents ≤ 1,000,000 in absolute value.</p></details>
+</section>
+<section class="panel">
+<div class="topline"><h2>Automaton pattern</h2><div class="actions"><button id="png" disabled>Export PNG</button><button id="csv" disabled>Export matrix CSV</button><button id="ranks" disabled>Export group CSV</button></div></div>
+<div class="metrics"><div class="metric"><span>Group order</span><strong id="mOrder">—</strong></div><div class="metric"><span>Matrix size</span><strong id="mSize">—</strong></div><div class="metric"><span>Latin square</span><strong id="mLatin">—</strong></div><div class="metric"><span>Pandiagonal</span><strong id="mPan">—</strong></div></div>
+<div class="viz"><div class="canvaswrap" id="canvaswrap"><canvas id="canvas" width="243" height="243" aria-label="Cellular automaton matrix shown as colored pixels"></canvas></div><div class="legend"><span>Rank 1</span><div class="gradient" id="gradient"></div><span id="legendN">n</span></div></div>
+<div class="inspector" id="inspect">Hover over the image to see row, column, rank and permutation.</div>
+<div class="after"><div class="info"><strong>Orbit / repetition</strong><span id="repeat">—</span></div><div class="info"><strong>Group and ranking</strong><span id="description">—</span></div></div>
+<details class="help"><summary>Mathematical definitions</summary><p>Initial row: 1, 2, …, n, representing the lexicographically sorted one-line permutations. The elementary abelian preset uses disjoint p-cycles on successive blocks; base-p digit order is exactly the resulting permutation lexicographic order.</p><p>Each next row is the rank of φ applied to the preceding row with indices reduced modulo n. Grayscale intensity = (rank−1)/(n−1), rounded to one of 256 intensities; the trivial group is black.</p><p>The Latin test requires each row and each column to contain every rank exactly once. The pandiagonal test additionally checks both directions of all n cyclic broken diagonals. Both tests are performed only for a square matrix.</p><p>Repetition includes the initial state and one additional transition beyond the displayed rows. If a state repeats, the cycle length and the number of initial transient rows are reported.</p></details>
+</section>
+</main>
+<footer>Version 1.3 · All computation happens in your browser. No server, installation, or internet connection is required.</footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const LIMIT=4096, MAXCELLS=16_777_216;
+let result=null, group=null, matrix=null;
+const fail=msg=>{throw new Error(msg)};
+function int(v,lo,hi,label){if(String(v).trim()==="")fail(label+" is required.");let x=Number(v);if(!Number.isSafeInteger(x)||x<lo||x>hi)fail(label+" must be an integer from "+lo+" to "+hi+".");return x}
+function prime(p){if(p<2)return false;for(let i=2;i*i<=p;i++)if(p%i===0)return false;return true}
+function mod(x,n){return ((x%n)+n)%n}
+function identity(d){return Array.from({length:d},(_,i)=>i)}
+function compose(a,b){return b.map(x=>a[x])}
+function invert(a){let b=Array(a.length);a.forEach((x,i)=>b[x]=i);return b}
+function permKey(a){return a.join(",")}
+function permCompare(a,b){for(let i=0;i<a.length;i++){if(a[i]!==b[i])return a[i]-b[i]}return 0}
+function parsePerm(str,d){
+ str=str.trim();let a=identity(d);
+ if(str.startsWith("[")){let b;try{b=JSON.parse(str)}catch{fail("Invalid one-line permutation: "+str)}if(!Array.isArray(b)||b.length!==d||b.some(x=>!Number.isInteger(x)||x<1||x>d)||new Set(b).size!==d)fail("Expected a permutation of 1 through "+d+".");return b.map(x=>x-1)}
+ if(!/^(?:\s*\([^()]*\)\s*)+$/.test(str))fail("Invalid cycle notation: "+str);
+ for(const m of str.matchAll(/\(([^()]*)\)/g)){let s=m[1].trim();if(!s)continue;if(!/^\d+(?:[\s,]+\d+)*$/.test(s))fail("Invalid cycle: "+m[0]);let c=s.split(/[\s,]+/).map(Number);if(c.some(x=>x<1||x>d)||new Set(c).size!==c.length)fail("Invalid cycle points: "+m[0]);let q=identity(d);for(let i=0;i<c.length;i++)q[c[i]-1]=c[(i+1)%c.length]-1;a=compose(a,q)}
+ return a
+}
+function powerOp(mul,inv){return (x,k)=>{if(!Number.isSafeInteger(k)||Math.abs(k)>1_000_000)fail("Power must be an integer with absolute value ≤ 1,000,000.");if(k<0){x=inv(x);k=-k}let r=0;while(k){if(k%2)r=mul(r,x);k=Math.floor(k/2);if(k)x=mul(x,x)}return r}}
+function enumerateGroup(d,generators,name){
+ let gen=generators.concat(generators.map(invert)), elems=[identity(d)], known=new Set([permKey(elems[0])]);
+ for(let i=0;i<elems.length;i++){for(const g of gen){let x=compose(elems[i],g),k=permKey(x);if(!known.has(k)){if(elems.length>=LIMIT)fail("Group order exceeds "+LIMIT+".");known.add(k);elems.push(x)}}}
+ elems.sort(permCompare);let n=elems.length,rankMap=new Map(elems.map((x,i)=>[permKey(x),i])), inverses=elems.map(x=>rankMap.get(permKey(invert(x))));
+ let cache=n<=1024?new Int32Array(n*n).fill(-1):null;
+ const mul=(a,b)=>{let z=a*n+b;if(cache&&cache[z]>=0)return cache[z];let x=rankMap.get(permKey(compose(elems[a],elems[b])));if(cache)cache[z]=x;return x};
+ const inv=a=>inverses[a];
+ return {n,d,name,mul,inv,pow:powerOp(mul,inv),perm:r=>elems[r].map(x=>x+1)}
+}
+function elementary(p,k){
+ if(!prime(p))fail("p must be prime.");let n=p**k;if(n>LIMIT)fail("Group order exceeds "+LIMIT+".");
+ // A rank's base-p digits represent the powers of successive disjoint p-cycles, most significant block first.
+ // Split the base-p digits into two blocks and precompute their carry-free sums.
+ // This avoids repeating digit-by-digit arithmetic for every matrix cell.
+ const low=p**Math.ceil(k/2),high=n/low;
+ function additionTable(size){let table=new Uint16Array(size*size);for(let a=0;a<size;a++)for(let b=0;b<size;b++){let x=a,y=b,r=0,f=1;while(f<size){r+=((x%p+y%p)%p)*f;x=(x/p)|0;y=(y/p)|0;f*=p}table[a*size+b]=r}return table}
+ const lo=additionTable(low),hi=additionTable(high);
+ const mul=(a,b)=>lo[(a%low)*low+(b%low)]+low*hi[((a/low)|0)*high+((b/low)|0)];
+ function digitPower(a,m){let r=0,f=1;m=mod(m,p);for(let i=0;i<k;i++){r+=((a%p*m)%p)*f;a=(a/p)|0;f*=p}return r}
+ const inverses=Uint16Array.from({length:n},(_,a)=>digitPower(a,-1));
+ const inv=a=>inverses[a];
+ const pow=(a,m)=>{if(m===-1)return inv(a);if(m===1)return a;if(m===0)return 0;if(!Number.isSafeInteger(m)||Math.abs(m)>1_000_000)fail("Invalid exponent.");return digitPower(a,m)};
+ return {n,d:p*k,name:"(C_"+p+")^"+k,mul,inv,pow,perm:r=>{let arr=[],f=p**(k-1);for(let j=0;j<k;j++){let x=Math.floor(r/f)%p;for(let i=0;i<p;i++)arr.push(j*p+(i+x)%p+1);f/=p}return arr}};
+}
+function getGroup(){
+ let type=$("preset").value;if(type==="elementary")return elementary(int($("prime").value,2,97,"Prime"),int($("power").value,1,20,"Exponent"));
+ let d=int($(type==="custom"?"customDegree":"degree").value, type==="custom"?1:2,64,"Degree");
+ if(type==="custom"){let lines=$("generators").value.split(/\n|;/).map(x=>x.trim()).filter(Boolean);if(!lines.length)fail("Enter at least one generator, or () for the trivial group.");return enumerateGroup(d,lines.map(x=>parsePerm(x,d)),"Custom permutation group")}
+ let cycle=identity(d).map(x=>(x+1)%d);
+ if(type==="cyclic")return enumerateGroup(d,[cycle],"C_"+d);
+ if(type==="symmetric"){let t=identity(d);[t[0],t[1]]=[t[1],t[0]];return enumerateGroup(d,[cycle,t],"S_"+d)}
+ if(type==="dihedral"){if(d<3)fail("Dihedral preset requires n ≥ 3.");return enumerateGroup(d,[cycle,identity(d).map(x=>mod(-x,d))],"D_"+d)}
+ fail("Unknown group.");
+}
+// Recursive-descent parser for group words; no arbitrary code execution in word mode.
+function neighborhood(size,left){
+ size=int(size,1,26,"Neighborhood size");left=int(left,0,size-1,"Left neighbors");
+ return {size,left,right:size-1-left,letters:"abcdefghijklmnopqrstuvwxyz".slice(0,size)};
+}
+function selectedNeighborhood(){return neighborhood($("neighborhoodSize").value,$("leftNeighbors").value)}
+function renderNeighborhood(reset=false){
+ const size=int($("neighborhoodSize").value,1,26,"Neighborhood size"),select=$("leftNeighbors");
+ const left=reset?Math.floor((size-1)/2):Math.min(Number(select.value),size-1);
+ select.replaceChildren(...Array.from({length:size},(_,i)=>{const o=document.createElement("option");o.value=i;o.textContent=i;return o}));select.value=left;
+ const N=neighborhood(size,left);$("neighborhoodSummary").textContent=N.left+" left · center · "+N.right+" right";
+ $("neighborhoodMap").replaceChildren(...Array.from(N.letters,(letter,j)=>{
+   const offset=j-N.left,chip=document.createElement("div");chip.className="neighbor-chip"+(offset===0?" center":"");chip.title=letter+" = g["+offset+"]";
+   const b=document.createElement("b");b.textContent=letter;const index=document.createElement("span");index.textContent=offset>0?"+"+offset:String(offset);chip.append(b,index);return chip;
+ }));
+}
+function compileWord(source,G,N=neighborhood(3,1)){
+ let s=source.replace(/\s+/g,"").replace(/−/g,"-").replace(/⁻¹/g,"^-1").replace(/·|×/g,"*").replace(/\^\{([+-]?\d+)\}/g,"^$1");let i=0;
+ if(!s)fail("Enter a group word.");
+ const atomStart=()=>i<s.length&&/[a-z(]/.test(s[i]);
+ const signed=()=>{let m=s.slice(i).match(/^[+-]?\d+/);if(!m)fail("Expected integer at position "+(i+1));i+=m[0].length;let k=Number(m[0]);if(!Number.isSafeInteger(k)||Math.abs(k)>1_000_000)fail("Integer out of range.");return k};
+ function atom(){let ch=s[i++],f;if(ch==="("){f=product();if(s[i++]!==")")fail("Missing closing parenthesis.");}else if(ch==="g"&&s[i]==="["){i++;let k=signed();if(s[i++]!=="]")fail("Missing ].");f=get=>get(k)}else if(ch==="i"&&s[i]==="d"){i++;f=()=>0}else if(N.letters.includes(ch)&&ch){let k=N.letters.indexOf(ch)-N.left;f=get=>get(k)}else if(ch==="e"&&!N.letters.includes("e")){f=()=>0}else if(ch&&/[a-z]/.test(ch)){fail("Variable "+ch+" is outside the selected neighborhood ("+N.letters[0]+"–"+N.letters[N.size-1]+"). Increase the neighborhood size or use g[offset].")}else fail("Unexpected symbol at position "+i+": "+(ch||"end"));
+ if(s[i]==="^"){i++;let bracket=s[i]==="(";if(bracket)i++;let k=signed();if(bracket&&s[i++]!==")")fail("Missing ) after exponent.");let prev=f;f=get=>G.pow(prev(get),k)}return f}
+ function product(){let arr=[atom()];while(i<s.length&&s[i]!==")"){if(s[i]==="*"){i++;if(!atomStart())fail("Expected a factor after *.");}else if(!atomStart())break;arr.push(atom())}return get=>{let r=arr[0](get);for(let j=1;j<arr.length;j++)r=G.mul(r,arr[j](get));return r}}
+ let f=product();if(i!==s.length)fail("Unexpected input at position "+(i+1));return f
+}
+function compileScript(source,G){
+ let fn=new Function("g","mul","inv","pow","rank","element","order","e","a","b","c",'"use strict";\n'+source);
+ const validate=x=>{if(!Number.isInteger(x)||x<0||x>=G.n)fail("Custom rule returned an invalid group element: "+x);return x};
+ const element=r=>validate(r-1);
+ return get=>fn(get,(x,y)=>G.mul(validate(x),validate(y)),x=>G.inv(validate(x)),(x,k)=>G.pow(validate(x),k),x=>validate(x)+1,element,G.n,0,get(-1),get(0),get(1))
+}
+function nextRow(row,G,rule){let n=G.n,newrow=new Uint16Array(n);for(let j=0;j<n;j++){let x=rule(offset=>{if(!Number.isSafeInteger(offset))fail("Offset must be an integer.");return row[mod(j+mod(offset,n),n)]});if(!Number.isInteger(x)||x<0||x>=n)fail("Update returned an invalid element at column "+(j+1));newrow[j]=x}return newrow}
+function rowKey(row){return String.fromCharCode(...row)}
+function analyze(M,n,rows,repeat){
+ if(rows!==n)return {latin:null,pan:null,repeat};
+ let seen=new Int32Array(n),stamp=0;
+ function unique(access){stamp++;for(let i=0;i<n;i++){let x=access(i);if(seen[x]===stamp)return false;seen[x]=stamp}return true}
+ let latin=true,pan=true;for(let i=0;i<n;i++){if(!unique(j=>M[i*n+j])||!unique(j=>M[j*n+i])){latin=false;break}}
+ if(latin)for(let i=0;i<n;i++){if(!unique(j=>M[j*n+mod(i+j,n)])||!unique(j=>M[j*n+mod(i-j,n)])){pan=false;break}}else pan=false;
+ return {latin,pan,repeat}
+}
+function generate(G,rows,rule){
+ let n=G.n;if(n*rows>MAXCELLS)fail("Matrix exceeds "+MAXCELLS.toLocaleString()+" cells.");
+ let M=new Uint16Array(n*rows),row=Uint16Array.from({length:n},(_,i)=>i),seen=new Map(),repeat=null;
+ for(let t=0;t<=rows;t++){if(repeat===null){let key=rowKey(row);if(seen.has(key))repeat={start:seen.get(key),period:t-seen.get(key),at:t};else seen.set(key,t)}
+ if(t===rows)break;M.set(row,t*n);row=nextRow(row,G,rule)}
+ return {M,...analyze(M,n,rows,repeat)}
+}
+function palette(x,mode){
+ if(mode==="reverse")x=1-x;
+ if(mode==="spectrum"){let h=270*(1-x),c=.88,hh=h/60,X=c*(1-Math.abs(hh%2-1)),p=hh<1?[c,X,0]:hh<2?[X,c,0]:hh<3?[0,c,X]:hh<4?[0,X,c]:[X,0,c];return p.map(v=>Math.round((v+.06)*255))}
+ if(mode==="ocean")return [Math.round(12+x*230),Math.round(35+x*210),Math.round(60+x*190)];
+ let y=Math.round(x*255);return [y,y,y]
+}
+function draw(){if(!result)return;let {n}=group,rows=result.rows,canvas=$("canvas"),ctx=canvas.getContext("2d");canvas.width=n;canvas.height=rows;let data=ctx.createImageData(n,rows),mode=$("palette").value;
+ const colors=Array.from({length:n},(_,rank)=>palette(n===1?0:rank/(n-1),mode));
+ for(let i=0;i<matrix.length;i++){let color=colors[matrix[i]],j=4*i;data.data[j]=color[0];data.data[j+1]=color[1];data.data[j+2]=color[2];data.data[j+3]=255}ctx.putImageData(data,0,0);
+ let wrap=$("canvaswrap"),w=Math.max(100,wrap.clientWidth),h=Math.min(window.innerHeight*.75,w*rows/n);canvas.style.width=Math.min(w,h*n/rows)+"px";canvas.style.height="auto";
+ $("gradient").style.background="linear-gradient(to bottom,"+Array.from({length:11},(_,i)=>"rgb("+palette(i/10,mode).join(",")+")").join(",")+")";$("legendN").textContent="Rank "+n
+}
+const show=x=>x===null?"N/A":x?"Yes":"No";
+function status(msg,error=false){$("status").textContent=msg;$("status").classList.toggle("error",error)}
+function run(){const btn=$("run");btn.disabled=true;status("Computing…");setTimeout(()=>{try{let t=performance.now(),G=getGroup(),rows=$("rows").value.trim()?int($("rows").value,1,4096,"Rows"):G.n,rule=$("ruleMode").value==="word"?compileWord($("rule").value,G,selectedNeighborhood()):compileScript($("rule").value,G);let data=generate(G,rows,rule);group=G;matrix=data.M;result={...data,rows};$("mOrder").textContent=G.n.toLocaleString();$("mSize").textContent=rows+" × "+G.n;$("mLatin").textContent=show(data.latin);$("mPan").textContent=show(data.pan);$("description").textContent=G.name+" · permutation degree "+G.d+" · right-to-left composition";$("repeat").textContent=data.repeat?"Period "+data.repeat.period+"; transient "+data.repeat.start+" row(s). First repeated state at t = "+data.repeat.at+".":"No repeated state detected through t = "+rows+".";draw();for(let id of ["png","csv","ranks"])$(id).disabled=false;status("Generated "+(G.n*rows).toLocaleString()+" cells in "+((performance.now()-t)/1000).toFixed(2)+" s.");}catch(e){status(e.message,true)}finally{btn.disabled=false}},20)}
+function download(blob,name){let url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$("png").onclick=()=>{$("canvas").toBlob(b=>{if(b)download(b,"gca_"+group.n+"x"+result.rows+".png")},"image/png")};
+$("csv").onclick=()=>{let chunks=[];for(let i=0;i<result.rows;i++)chunks.push(Array.from(matrix.subarray(i*group.n,(i+1)*group.n),x=>x+1).join(",")+"\n");download(new Blob(chunks,{type:"text/csv"}),"gca_matrix_"+group.n+"x"+result.rows+".csv")};
+$("ranks").onclick=()=>{let chunks=["rank,permutation\n"];for(let i=0;i<group.n;i++)chunks.push((i+1)+',"'+group.perm(i).join(" ")+'"\n');download(new Blob(chunks,{type:"text/csv"}),"gca_group_"+group.n+".csv")};
+$("canvas").onpointermove=e=>{if(!result)return;let r=e.target.getBoundingClientRect(),j=Math.min(group.n-1,Math.max(0,Math.floor((e.clientX-r.left)*group.n/r.width))),i=Math.min(result.rows-1,Math.max(0,Math.floor((e.clientY-r.top)*result.rows/r.height))),rank=matrix[i*group.n+j];$("inspect").textContent="Row "+(i+1)+" (t="+i+") · Column "+(j+1)+" · Rank "+(rank+1)+" · ["+group.perm(rank).join(" ")+"]"};
+$("canvas").onpointerleave=()=>{$("inspect").textContent="Hover over the image to see row, column, rank and permutation."};
+$("preset").onchange=()=>{let t=$("preset").value;$("elementary").classList.toggle("hidden",t!=="elementary");$("ordinary").classList.toggle("hidden",t==="elementary"||t==="custom");$("custom").classList.toggle("hidden",t!=="custom");if(t==="symmetric")$("degree").value=3};
+let lastMode="word",savedWords={word:"a * b * c^-1",script:"return mul(mul(a,b),inv(c));"};
+$("ruleMode").onchange=()=>{savedWords[lastMode]=$("rule").value;lastMode=$("ruleMode").value;$("rule").value=savedWords[lastMode];$("wordhelp").classList.toggle("hidden",lastMode!=="word");$("neighborhoodControls").classList.toggle("hidden",lastMode!=="word");$("scripthelp").classList.toggle("hidden",lastMode!=="script");$("rule").rows=lastMode==="word"?2:4};
+$("neighborhoodSize").onchange=()=>renderNeighborhood(true);$("leftNeighbors").onchange=()=>renderNeighborhood();renderNeighborhood();
+$("palette").onchange=draw;$("run").onclick=run;window.addEventListener("resize",draw);run();
+</script>
+</body>
+</html>
