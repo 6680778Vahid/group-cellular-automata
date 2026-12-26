@@ -37,10 +37,13 @@
 <h2>Experiment</h2>
 <label for="articleExample">Reproduce an article experiment</label><select id="articleExample"><option value="">Select an example…</option><option value="bin">C₂¹² — abc⁻¹</option><option value="tern">C₃⁷ — abc⁻¹</option><option value="ternheap">C₃⁷ — ab⁻¹c</option><option value="s6">S₆ — abc⁻¹</option><option value="s6swap">S₆ — bac⁻¹</option><option value="s6heap">S₆ — ab⁻¹c</option><option value="a6">A₆ — abc⁻¹</option><option value="a6swap">A₆ — bac⁻¹</option><option value="a6heap">A₆ — ab⁻¹c</option><option value="d2048">Explore D₂₀₄₈ — abc⁻¹ (large)</option></select>
 <label for="preset">Group</label>
-<select id="preset"><option value="elementary">Elementary abelian (Cₚ)ᵏ</option><option value="cyclic">Cyclic Cₙ</option><option value="abelian">Finite abelian product of cyclic groups</option><option value="symmetric">Symmetric Sₙ</option><option value="alternating">Alternating Aₙ</option><option value="dihedral">Dihedral Dₙ (order 2n)</option><option value="quaternion">Dicyclic / generalized quaternion (order 4n)</option><option value="affine">Affine AGL(1,p)</option><option value="heisenberg">Heisenberg UT(3,p)</option><option value="gl2">General linear GL(2,p)</option><option value="sl2">Special linear SL(2,p)</option><option value="psl2">Projective special linear PSL(2,p)</option><option value="custom">Custom permutation generators</option></select>
+<select id="preset"><option value="elementary">Elementary abelian (Cₚ)ᵏ</option><option value="cyclic">Cyclic Cₙ</option><option value="abelian">Finite abelian product of cyclic groups</option><option value="symmetric">Symmetric Sₙ</option><option value="alternating">Alternating Aₙ</option><option value="dihedral">Dihedral Dₙ (order 2n)</option><option value="quaternion">Dicyclic / generalized quaternion (order 4n)</option><option value="affine">Affine AGL(1,p)</option><option value="heisenberg">Heisenberg UT(3,p)</option><option value="gl2">General linear GL(2,p)</option><option value="sl2">Special linear SL(2,p)</option><option value="psl2">Projective special linear PSL(2,p)</option><option value="pgl2">Projective general linear PGL(2,p)</option><option value="directproduct">Ordered direct product (abelian / nonabelian)</option><option value="wreath">Cyclic wreath product Cₘ wr Cₙ</option><option value="unitriangular">Unitriangular UT(n,p)</option><option value="custom">Custom permutation generators</option></select>
 <div id="elementary" class="twocol"><div><label for="prime">Prime p</label><input id="prime" type="number" min="2" max="97" value="3"></div><div><label for="power">Exponent k</label><input id="power" type="number" min="1" max="20" value="5"></div></div>
 <div id="ordinary" class="hidden"><label id="degreeLabel" for="degree">Degree n</label><input id="degree" type="number" min="2" max="4096" value="5"><small id="degreeHelp"></small></div>
 <div id="abelian" class="hidden"><label for="factors">Cyclic factor orders</label><input id="factors" type="text" value="4, 3, 2"><small>Comma-separated positive orders ≥2; their product must not exceed 4,096.</small></div>
+<div id="directproduct" class="hidden"><label for="productFactors">Ordered group factors</label><input id="productFactors" type="text" value="S3; D4"><small>Separate 2–12 factors with semicolons. Examples: S3; S3 or A5; C2 or Q8; Q8. Supported: C5, S3, A5, D4, Q8, Dic3, PSL2(7), PGL2(5), UT(4,2). D4 has order 8; Q8 has order 8. Factor order determines lexicographic ranking.</small></div>
+<div id="wreath" class="hidden"><div class="twocol"><div><label for="wreathBase">Base cyclic order m</label><input id="wreathBase" type="number" min="2" max="45" value="2"></div><div><label for="wreathTop">Top cyclic order n</label><input id="wreathTop" type="number" min="2" max="8" value="3"></div></div><small>Regular wreath product Cₘ wr Cₙ of order n·mⁿ, using the natural action on n cyclic blocks of m points.</small></div>
+<div id="unitriangular" class="hidden"><div class="twocol"><div><label for="utDimension">Matrix dimension n</label><input id="utDimension" type="number" min="3" max="5" value="4"></div><div><label for="utPrime">Prime p</label><input id="utPrime" type="number" min="2" max="13" value="2"></div></div><small>Order <i>p</i><sup>n(n−1)/2</sup>. Upper entries ordered by increasing superdiagonal; UT(3,p) matches the Heisenberg preset. Only orders ≤ 4,096 are allowed.</small></div>
 <div id="groupHint" class="sub" aria-live="polite"></div>
 <div id="custom" class="hidden"><label for="customDegree">Permutation degree</label><input id="customDegree" type="number" min="1" max="64" value="3"><label for="generators">Generators (one per line)</label><textarea id="generators" rows="4">(1 2 3)
 (1 2)</textarea><small>Cycle notation, e.g. (1 2 3)(4 5), or one-line notation [2,3,1]. Disjoint cycles need no spaces between them.</small></div>
@@ -68,10 +71,10 @@
 <div class="viz"><div class="canvaswrap" id="canvaswrap"><canvas id="canvas" width="243" height="243" aria-label="Cellular automaton matrix shown as colored pixels"></canvas></div><div class="legend"><span>Rank 1</span><div class="gradient" id="gradient"></div><span id="legendN">n</span></div></div>
 <div class="inspector" id="inspect">Hover over the image to see row, column, rank and group element.</div>
 <div class="after"><div class="info"><strong>Orbit / repetition</strong><span id="repeat">—</span></div><div class="info"><strong>Group and ranking</strong><span id="description">—</span></div></div>
-<details class="help"><summary>Mathematical definitions</summary><p>Initial row: 1, 2, …, n. Standard permutation presets rank one-line permutations lexicographically. Elementary abelian and direct cyclic products use disjoint cycles on successive blocks. Quaternion, Heisenberg and matrix groups use an identity-first coordinate enumeration and its left regular permutation representation (whose first image determines lexicographic rank). Dihedral and affine presets use their natural permutation actions. PSL(2,p) acts on the projective line with points 0, 1, …, p−1, ∞ in that order; the inspector and permutation CSV use labels 1, …, p+1. Its ranks are lexicographically ordered one-line permutations of this action. The inspector and group CSV show coordinates for compactly represented groups.</p><p>Each next row is the rank of φ applied to the preceding row with indices reduced modulo n. Grayscale intensity = (rank−1)/(n−1), rounded to one of 256 intensities; the trivial group is black.</p><p>The Latin test requires each row and each column to contain every rank exactly once. The pandiagonal test additionally checks both directions of all n cyclic broken diagonals. Both tests are performed only for a square matrix.</p><p>Repetition includes the initial state and one additional transition beyond the displayed rows. If a state repeats, the cycle length and the number of initial transient rows are reported.</p></details>
+<details class="help"><summary>Mathematical definitions</summary><p>Initial row: 1, 2, …, n. Standard permutation presets rank one-line permutations lexicographically. Elementary abelian and direct cyclic products use disjoint cycles on successive blocks. Quaternion, Heisenberg and matrix groups use an identity-first coordinate enumeration and its left regular permutation representation (whose first image determines lexicographic rank). Dihedral and affine presets use their natural permutation actions. PSL(2,p) and PGL(2,p) act on the projective line with points 0, 1, …, p−1, ∞ in that order; the inspector and permutation CSV use labels 1, …, p+1. Their ranks are lexicographically ordered one-line permutations of this action. Ordered direct products rank the disjoint union of the factor actions in the specified order. Cyclic wreath products use their natural imprimitive block action. UT(n,p) uses the left regular action in lexicographically ordered coordinates, listing the strict upper entries by increasing superdiagonal and then increasing row. The inspector and group CSV show coordinates for compactly represented groups.</p><p>Each next row is the rank of φ applied to the preceding row with indices reduced modulo n. Grayscale intensity = (rank−1)/(n−1), rounded to one of 256 intensities; the trivial group is black.</p><p>The Latin test requires each row and each column to contain every rank exactly once. The pandiagonal test additionally checks both directions of all n cyclic broken diagonals. Both tests are performed only for a square matrix.</p><p>Repetition includes the initial state and one additional transition beyond the displayed rows. If a state repeats, the cycle length and the number of initial transient rows are reported.</p></details>
 </section>
 </main>
-<footer>Version 2.1 · All computation happens in your browser. No server, installation, or internet connection is required.</footer>
+<footer>Version 2.2 · All computation happens in your browser. No server, installation, or internet connection is required.</footer>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -204,7 +207,81 @@ function projectiveSpecialLinear(p){
  const inv=i=>{const x=records[i];return rank[encode(x.d,mod(-x.b,p),mod(-x.c,p),x.a)]};
  return {n,d:degree,name:"PSL(2,"+p+")",mul,inv,pow:powerOp(mul,inv),perm:r=>records[r].perm.map(x=>x+1),representation:"natural projective action; lexicographic ranks on 0,…,p−1,∞"};
 }
+function projectiveGeneralLinear(p){
+ const n=p*(p*p-1),degree=p+1;
+ if(n>LIMIT)fail("Group order "+n+" exceeds "+LIMIT+".");
+ const invs=Array.from({length:p},(_,i)=>i===0?0:fieldInverse(i,p));
+ const encode=(a,b,c,d)=>((a*p+b)*p+c)*p+d;
+ const records=[];
+ for(let a=0;a<p;a++)for(let b=0;b<p;b++)for(let c=0;c<p;c++)for(let d=0;d<p;d++){
+   if(mod(a*d-b*c,p)===0||(a||b||c||d)!==1)continue;
+   const perm=Array.from({length:degree},(_,x)=>{
+     const num=x===p?a:mod(a*x+b,p),den=x===p?c:mod(c*x+d,p);
+     return den===0?p:mod(num*invs[den],p);
+   });
+   records.push({a,b,c,d,perm});
+ }
+ records.sort((x,y)=>permCompare(x.perm,y.perm));
+ if(records.length!==n||records.some((r,i)=>i>0&&permCompare(records[i-1].perm,r.perm)===0))fail("Internal PGL enumeration error.");
+ const rank=new Int32Array(p**4).fill(-1);
+ records.forEach((r,i)=>{for(let k=1;k<p;k++)rank[encode(mod(k*r.a,p),mod(k*r.b,p),mod(k*r.c,p),mod(k*r.d,p))]=i});
+ const mul=(i,j)=>{const x=records[i],y=records[j];return rank[encode(mod(x.a*y.a+x.b*y.c,p),mod(x.a*y.b+x.b*y.d,p),mod(x.c*y.a+x.d*y.c,p),mod(x.c*y.b+x.d*y.d,p))]};
+ const inv=i=>{const x=records[i];return rank[encode(x.d,mod(-x.b,p),mod(-x.c,p),x.a)]};
+ return {n,d:degree,name:"PGL(2,"+p+")",mul,inv,pow:powerOp(mul,inv),perm:r=>records[r].perm.map(x=>x+1),representation:"natural projective action; lexicographic ranks on 0,…,p−1,∞"};
+}
+function orderedDirectProduct(groups){
+ let n=1;for(const G of groups){n*=G.n;if(n>LIMIT)fail("Product group order exceeds "+LIMIT+".")}
+ const strides=groups.map((_,i)=>groups.slice(i+1).reduce((a,G)=>a*G.n,1));
+ const digit=(r,i)=>Math.floor(r/strides[i])%groups[i].n;
+ const mul=(a,b)=>groups.reduce((r,G,i)=>r+G.mul(digit(a,i),digit(b,i))*strides[i],0);
+ const inv=a=>groups.reduce((r,G,i)=>r+G.inv(digit(a,i))*strides[i],0);
+ const perm=r=>{let out=[],offset=0;groups.forEach((G,i)=>{out.push(...G.perm(digit(r,i)).map(v=>v+offset));offset+=G.d});return out};
+ return {n,d:groups.reduce((a,G)=>a+G.d,0),name:groups.map(G=>G.name).join(" × "),mul,inv,pow:powerOp(mul,inv),perm,representation:"ordered disjoint union of factor permutation actions; mixed-radix lexicographic rank"};
+}
+function directProductFactor(token){
+ const t=token.trim().replace(/\s+/g,"").toUpperCase();
+ let m=t.match(/^(C|S|A|D|Q|DIC)(\d+)$/);
+ if(m){
+   const k=int(m[2],2,LIMIT,"Factor parameter");
+   if(m[1]==="C")return directCyclic([k]);
+   if(m[1]==="D"){if(k<3||2*k>LIMIT)fail("D factor requires 3 ≤ n ≤ 2048.");return dihedral(k)}
+   if(m[1]==="Q"){if(k<8||k>LIMIT||(k&(k-1)))fail("Q factor requires a power-of-two group order ≥ 8.");return quaternion(k/4)}
+   if(m[1]==="DIC"){if(4*k>LIMIT)fail("Dicyclic factor exceeds the order limit.");return quaternion(k)}
+   if(m[1]==="S"){if(k>6)fail("Symmetric factors support degrees 2–6.");let c=identity(k).map(x=>(x+1)%k),s=identity(k);[s[0],s[1]]=[s[1],s[0]];return enumerateGroup(k,[c,s],"S_"+k)}
+   if(k<3||k>7)fail("Alternating factors support degrees 3–7.");
+   let gens=[];for(let j=2;j<k;j++){let g=identity(k);g[0]=1;g[1]=j;g[j]=0;gens.push(g)}return enumerateGroup(k,gens,"A_"+k);
+ }
+ m=t.match(/^(PSL2|PGL2)\((\d+)\)$/);
+ if(m){const p=int(m[2],2,m[1]==="PSL2"?19:13,"Prime factor parameter");if(!prime(p))fail("Projective factor requires a prime.");return m[1]==="PSL2"?projectiveSpecialLinear(p):projectiveGeneralLinear(p)}
+ m=t.match(/^UT\((\d+),(\d+)\)$/);
+ if(m){const k=int(m[1],3,5,"Matrix dimension"),p=int(m[2],2,13,"Prime");if(!prime(p))fail("UT factor requires a prime.");return unitriangular(k,p)}
+ fail("Unknown factor "+token+". Use C5, S3, A5, D4, Q8, Dic3, PSL2(7), PGL2(5), or UT(4,2).");
+}
+function cyclicWreath(m,k){
+ const base=m**k,n=k*base;
+ if(n>LIMIT)fail("Wreath product order "+n+" exceeds "+LIMIT+".");
+ const strides=Array.from({length:k},(_,i)=>m**(k-i-1));
+ const digits=Array.from({length:base},(_,r)=>strides.map(s=>Math.floor(r/s)%m));
+ const shift=r=>Math.floor(r/base),vec=r=>digits[r%base];
+ const mul=(a,b)=>{const u=vec(a),v=vec(b),l=shift(b);let r=mod(shift(a)+l,k)*base;for(let i=0;i<k;i++)r+=mod(v[i]+u[(i+l)%k],m)*strides[i];return r};
+ const inv=a=>{const u=vec(a),l=mod(-shift(a),k);let r=l*base;for(let i=0;i<k;i++)r+=mod(-u[(i+l)%k],m)*strides[i];return r};
+ const perm=a=>{const u=vec(a),l=shift(a);return Array.from({length:m*k},(_,j)=>{const b=Math.floor(j/m),x=j%m;return mod(b+l,k)*m+mod(x+u[b],m)+1})};
+ return {n,d:m*k,name:"C_"+m+" wr C_"+k,mul,inv,pow:powerOp(mul,inv),perm,representation:"natural imprimitive action on ordered cyclic blocks; lexicographic permutation ranks"};
+}
+function unitriangular(k,p){
+ const positions=[];for(let gap=1;gap<k;gap++)for(let i=0;i+gap<k;i++)positions.push([i,i+gap]);
+ const count=positions.length,n=p**count;
+ if(n>LIMIT)fail("Unitriangular group order "+n+" exceeds "+LIMIT+".");
+ const index=Array.from({length:k},()=>Array(k).fill(-1));positions.forEach(([i,j],q)=>index[i][j]=q);
+ const strides=positions.map((_,q)=>p**(count-q-1));
+ const digits=Array.from({length:n},(_,r)=>strides.map(s=>Math.floor(r/s)%p));
+ const products=positions.map(([i,j])=>Array.from({length:j-i-1},(_,h)=>[index[i][i+h+1],index[i+h+1][j]]));
+ const mul=(a,b)=>{const u=digits[a],v=digits[b];let r=0;for(let q=0;q<count;q++){let z=u[q]+v[q];for(const [s,t] of products[q])z+=u[s]*v[t];r+=mod(z,p)*strides[q]}return r};
+ const inv=a=>{const u=digits[a],v=Array(count).fill(0);let r=0;for(let q=0;q<count;q++){let z=-u[q];for(const [s,t] of products[q])z-=u[s]*v[t];v[q]=mod(z,p);r+=v[q]*strides[q]}return r};
+ return {n,d:n,name:"UT("+k+","+p+")",mul,inv,pow:powerOp(mul,inv),perm:r=>Array.from({length:n},(_,i)=>mul(r,i)+1),describe:r=>"("+digits[r].join(", ")+")",exportLabel:"upper entries by increasing superdiagonal",representation:"identity-first superdiagonal coordinates; lexicographic left regular action"};
+}
 const STANDARD={
+ pgl2:{min:2,max:13,value:7,label:"Prime p",hint:"PGL(2,p), order p(p²−1). Supported primes: 2, 3, 5, 7, 11, 13. Natural action on the projective line (degree p+1)."},
  cyclic:{min:2,max:4096,value:25,label:"Order n",hint:"Cₙ, order n. Efficient natural cyclic action."},
  symmetric:{min:2,max:6,value:6,label:"Degree n",hint:"Sₙ, order n!. Maximum S₆ (720 elements) under the 4,096-element limit."},
  alternating:{min:3,max:7,value:6,label:"Degree n",hint:"Aₙ, order n!/2. Maximum A₇ (2,520 elements). A₆ has 360 elements."},
@@ -220,11 +297,15 @@ function getGroup(){
  let type=$("preset").value;if(type==="elementary")return elementary(int($("prime").value,2,97,"Prime"),int($("power").value,1,20,"Exponent"));
  if(type==="abelian"){let f=$("factors").value.split(/[,\s]+/).filter(Boolean).map(x=>int(x,2,LIMIT,"Factor order"));if(!f.length)fail("Enter at least one factor order.");return directCyclic(f)}
  if(type==="custom"){let d=int($("customDegree").value,1,64,"Permutation degree"),lines=$("generators").value.split(/\n|;/).map(x=>x.trim()).filter(Boolean);if(!lines.length)fail("Enter at least one generator, or () for the trivial group.");return enumerateGroup(d,lines.map(x=>parsePerm(x,d)),"Custom permutation group")}
+ if(type==="directproduct"){const f=$("productFactors").value.split(";").map(s=>s.trim());if(f.length<2||f.length>12||f.some(s=>!s))fail("Enter 2–12 nonempty factors separated by semicolons.");return orderedDirectProduct(f.map(directProductFactor))}
+ if(type==="wreath")return cyclicWreath(int($("wreathBase").value,2,45,"Base cyclic order"),int($("wreathTop").value,2,8,"Top cyclic order"));
+ if(type==="unitriangular"){const p=int($("utPrime").value,2,13,"Prime"),k=int($("utDimension").value,3,5,"Matrix dimension");if(!prime(p))fail("p must be prime.");return unitriangular(k,p)}
  const spec=STANDARD[type];if(!spec)fail("Unknown group.");let d=int($("degree").value,spec.min,spec.max,spec.label);
  if(type==="cyclic"){let G=directCyclic([d]);G.name="C_"+d;return G}
  if(type==="dihedral")return dihedral(d);
  if(type==="quaternion")return quaternion(d);
  if(type==="psl2"){if(!prime(d))fail("p must be prime.");return projectiveSpecialLinear(d)}
+ if(type==="pgl2"){if(!prime(d))fail("p must be prime.");return projectiveGeneralLinear(d)}
  if(["affine","heisenberg","gl2","sl2"].includes(type)){if(!prime(d))fail("p must be prime.");return type==="affine"?affine(d):type==="heisenberg"?heisenberg(d):matrixGroup(d,type==="sl2")}
  let cycle=identity(d).map(x=>(x+1)%d);
  if(type==="symmetric"){let t=identity(d);[t[0],t[1]]=[t[1],t[0]];return enumerateGroup(d,[cycle,t],"S_"+d)}
@@ -301,7 +382,7 @@ $("csv").onclick=()=>{let chunks=[];for(let i=0;i<result.rows;i++)chunks.push(Ar
 $("ranks").onclick=()=>{let chunks=["rank,"+(group.exportLabel?"element":"permutation")+"\n"];for(let i=0;i<group.n;i++){let v=group.describe?group.describe(i):group.perm(i).join(" ");chunks.push((i+1)+',"'+v.replace(/"/g,'""')+'"\n')}download(new Blob(chunks,{type:"text/csv"}),"gca_group_"+group.n+".csv")};
 $("canvas").onpointermove=e=>{if(!result)return;let r=e.target.getBoundingClientRect(),j=Math.min(group.n-1,Math.max(0,Math.floor((e.clientX-r.left)*group.n/r.width))),i=Math.min(result.rows-1,Math.max(0,Math.floor((e.clientY-r.top)*result.rows/r.height))),rank=matrix[i*group.n+j];$("inspect").textContent="Row "+(i+1)+" (t="+i+") · Column "+(j+1)+" · Rank "+(rank+1)+" · "+(group.describe?group.describe(rank):"["+group.perm(rank).join(" ")+"]")};
 $("canvas").onpointerleave=()=>{$("inspect").textContent="Hover over the image to see row, column, rank and group element."};
-function groupControls(reset=false){let t=$("preset").value;for(let id of ["elementary","abelian","custom"])$(id).classList.toggle("hidden",t!==id);$("ordinary").classList.toggle("hidden",!STANDARD[t]);const hint=STANDARD[t];if(hint){let input=$("degree");input.min=hint.min;input.max=hint.max;$("degreeLabel").textContent=hint.label;if(reset||Number(input.value)<hint.min||Number(input.value)>hint.max)input.value=hint.value;$("degreeHelp").textContent=hint.hint}$("groupHint").textContent=t==="elementary"?"Elementary abelian, order pᵏ. Group order must not exceed 4,096.":t==="abelian"?"Independent cyclic factors with disjoint-cycle lexicographic ranking.":t==="custom"?"Custom generators: degree ≤64; generated group order ≤4,096.":""}
+function groupControls(reset=false){let t=$("preset").value;for(let id of ["elementary","abelian","custom","directproduct","wreath","unitriangular"])$(id).classList.toggle("hidden",t!==id);$("ordinary").classList.toggle("hidden",!STANDARD[t]);const hint=STANDARD[t];if(hint){let input=$("degree");input.min=hint.min;input.max=hint.max;$("degreeLabel").textContent=hint.label;if(reset||Number(input.value)<hint.min||Number(input.value)>hint.max)input.value=hint.value;$("degreeHelp").textContent=hint.hint}$("groupHint").textContent=t==="elementary"?"Elementary abelian, order pᵏ. Group order must not exceed 4,096.":t==="abelian"?"Independent cyclic factors with disjoint-cycle lexicographic ranking.":t==="custom"?"Custom generators: degree ≤64; generated group order ≤4,096.":""}
 $("preset").onchange=()=>groupControls(true);groupControls();
 
 let lastMode="word",savedWords={word:"a * b * c^-1",script:"return mul(mul(a,b),inv(c));"};
