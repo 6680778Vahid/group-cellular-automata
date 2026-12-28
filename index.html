@@ -11,11 +11,11 @@
 </style>
 </head>
 <body>
-<header><h1>Group Cellular Automata Lab</h1><p class="author">Vahid Dabbaghian</p><p class="affiliation">ITEM Group Inc., West Vancouver, British Columbia, Canada</p><p>Finite groups · Lexicographic ranking · Periodic cellular automata</p></header>
+<header><h1>Group Cellular Automata Lab</h1><p class="author">Vahid Dabbaghian</p><p class="affiliation">ITEM Group Inc., West Vancouver, British Columbia, Canada</p><p>Finite groups · Configurable initial ordering · Periodic cellular automata</p></header>
 <section class="overview" aria-labelledby="aboutTitle">
 <div class="overview-text">
 <h2 id="aboutTitle">About this research tool</h2>
-<p>A group cellular automaton evolves a row of group elements by applying a local update function to each element and its neighbors, with periodic boundary conditions. Starting with the elements of a finite group in the lexicographic order of a specified permutation representation, the laboratory records their ranks at every iteration to construct a cellular automaton matrix. Mapping each rank to a color reveals the geometric patterns emerging from the interaction of group structure and the update rule.</p>
+<p>A group cellular automaton evolves a row of group elements by applying a local update function to each element and its neighbors, with periodic boundary conditions. Starting with all elements of a finite group in a selected initial ordering, the laboratory records their fixed reference ranks at every iteration to construct a cellular automaton matrix. Lexicographic, colexicographic and custom coordinate-priority orderings can be compared without changing the group operations or the element-to-color mapping.</p>
 <p>Inspired by Dabbaghian and Wu (2015), this tool extends their construction to a wider range of finite permutation groups and update functions. The companion submitted manuscript investigates scale identities, temporal periods, and subgroup and coset localization. A Latin square contains every symbol once in each row and column; a pandiagonal Latin square also has this property on every cyclic diagonal in both directions. The 2015 paper proves pandiagonality for elementary abelian <i>p</i>-groups with <i>p</i> ≥ 5 and λ-shifted rules satisfying 1 &lt; λ &lt; <i>p</i> − 1 (Theorem 3.10). Here these properties and orbit periods are tested computationally for each experiment.</p>
 </div>
 <aside class="research-reference" aria-labelledby="referenceTitle">
@@ -35,7 +35,7 @@
 <main>
 <section class="panel">
 <h2>Experiment</h2>
-<label for="articleExample">Reproduce an article experiment</label><select id="articleExample"><option value="">Select an example…</option><option value="bin">C₂¹² — abc⁻¹</option><option value="tern">C₃⁷ — abc⁻¹</option><option value="ternheap">C₃⁷ — ab⁻¹c</option><option value="s6">S₆ — abc⁻¹</option><option value="s6swap">S₆ — bac⁻¹</option><option value="s6heap">S₆ — ab⁻¹c</option><option value="a6">A₆ — abc⁻¹</option><option value="a6swap">A₆ — bac⁻¹</option><option value="a6heap">A₆ — ab⁻¹c</option><option value="d2048">Explore D₂₀₄₈ — abc⁻¹ (large)</option></select>
+<label for="articleExample">Reproduce an article experiment</label><select id="articleExample"><option value="">Select an example…</option><option value="bin">C₂¹² — abc⁻¹</option><option value="tern">C₃⁷ — abc⁻¹</option><option value="ternheap">C₃⁷ — ab⁻¹c</option><option value="s6">S₆ — abc⁻¹</option><option value="s6swap">S₆ — bac⁻¹</option><option value="s6heap">S₆ — ab⁻¹c</option><option value="a6">A₆ — abc⁻¹</option><option value="a6swap">A₆ — bac⁻¹</option><option value="a6heap">A₆ — ab⁻¹c</option><option value="d2048">Explore D₂₀₄₈ — abc⁻¹ (large)</option><option value="ut5lex">UT(3,5) — LEX, abc⁻¹</option><option value="ut5colex">UT(3,5) — COLEX, abc⁻¹</option><option value="ut5zxy">UT(3,5) — z,x,y, abc⁻¹</option><option value="dic6lex">Dic₆ — LEX, abc⁻¹</option><option value="dic6colex">Dic₆ — COLEX, abc⁻¹</option></select>
 <label for="preset">Group</label>
 <select id="preset"><option value="elementary">Elementary abelian (Cₚ)ᵏ</option><option value="cyclic">Cyclic Cₙ</option><option value="abelian">Finite abelian product of cyclic groups</option><option value="symmetric">Symmetric Sₙ</option><option value="alternating">Alternating Aₙ</option><option value="dihedral">Dihedral Dₙ (order 2n)</option><option value="quaternion">Dicyclic / generalized quaternion (order 4n)</option><option value="affine">Affine AGL(1,p)</option><option value="heisenberg">Heisenberg UT(3,p)</option><option value="gl2">General linear GL(2,p)</option><option value="sl2">Special linear SL(2,p)</option><option value="psl2">Projective special linear PSL(2,p)</option><option value="pgl2">Projective general linear PGL(2,p)</option><option value="directproduct">Ordered direct product (abelian / nonabelian)</option><option value="wreath">Cyclic wreath product Cₘ wr Cₙ</option><option value="unitriangular">Unitriangular UT(n,p)</option><option value="custom">Custom permutation generators</option></select>
 <div id="elementary" class="twocol"><div><label for="prime">Prime p</label><input id="prime" type="number" min="2" max="97" value="3"></div><div><label for="power">Exponent k</label><input id="power" type="number" min="1" max="20" value="5"></div></div>
@@ -47,6 +47,16 @@
 <div id="groupHint" class="sub" aria-live="polite"></div>
 <div id="custom" class="hidden"><label for="customDegree">Permutation degree</label><input id="customDegree" type="number" min="1" max="64" value="3"><label for="generators">Generators (one per line)</label><textarea id="generators" rows="4">(1 2 3)
 (1 2)</textarea><small>Cycle notation, e.g. (1 2 3)(4 5), or one-line notation [2,3,1]. Disjoint cycles need no spaces between them.</small></div>
+<label for="ordering">Initial element ordering</label>
+<select id="ordering">
+<option value="original">Lexicographic — original ranking (default)</option>
+<option value="coordinateLex">Coordinate lexicographic — first coordinate first</option>
+<option value="colex">Colexicographic — last coordinate first</option>
+<option value="custom">Custom coordinate priority</option>
+</select>
+<div id="priorityControls" class="hidden"><label for="priority">Coordinate priority (highest to lowest)</label><input id="priority" type="text" placeholder="3, 1, 2" autocomplete="off" spellcheck="false"><small>Enter every coordinate number exactly once, from highest to lowest priority.</small></div>
+<div id="orderingHint" class="sub" aria-live="polite"></div>
+<small>Only the initial row changes. Group IDs, multiplication, inverses, reference ranks and colors stay fixed for controlled comparisons.</small>
 <div class="divider"></div>
 <h2>Update rule</h2>
 <label for="ruleMode">Rule type</label><select id="ruleMode"><option value="word">Group word</option><option value="script">Custom JavaScript function (advanced)</option></select>
@@ -68,13 +78,13 @@
 <section class="panel">
 <div class="topline"><h2>Automaton pattern</h2><div class="actions"><button id="png" disabled>Export PNG</button><button id="csv" disabled>Export matrix CSV</button><button id="ranks" disabled>Export group CSV</button></div></div>
 <div class="metrics"><div class="metric"><span>Group order</span><strong id="mOrder">—</strong></div><div class="metric"><span>Matrix size</span><strong id="mSize">—</strong></div><div class="metric"><span>Latin square</span><strong id="mLatin">—</strong></div><div class="metric"><span>Pandiagonal</span><strong id="mPan">—</strong></div></div>
-<div class="viz"><div class="canvaswrap" id="canvaswrap"><canvas id="canvas" width="243" height="243" aria-label="Cellular automaton matrix shown as colored pixels"></canvas></div><div class="legend"><span>Rank 1</span><div class="gradient" id="gradient"></div><span id="legendN">n</span></div></div>
-<div class="inspector" id="inspect">Hover over the image to see row, column, rank and group element.</div>
+<div class="viz"><div class="canvaswrap" id="canvaswrap"><canvas id="canvas" width="243" height="243" aria-label="Cellular automaton matrix shown as colored pixels"></canvas></div><div class="legend"><span>Fixed rank 1</span><div class="gradient" id="gradient"></div><span id="legendN">n</span></div></div>
+<div class="inspector" id="inspect">Hover over the image to see row, column, reference rank and group element.</div>
 <div class="after"><div class="info"><strong>Orbit / repetition</strong><span id="repeat">—</span></div><div class="info"><strong>Group and ranking</strong><span id="description">—</span></div></div>
-<details class="help"><summary>Mathematical definitions</summary><p>Initial row: 1, 2, …, n. Standard permutation presets rank one-line permutations lexicographically. Elementary abelian and direct cyclic products use disjoint cycles on successive blocks. Quaternion, Heisenberg and matrix groups use an identity-first coordinate enumeration and its left regular permutation representation (whose first image determines lexicographic rank). Dihedral and affine presets use their natural permutation actions. PSL(2,p) and PGL(2,p) act on the projective line with points 0, 1, …, p−1, ∞ in that order; the inspector and permutation CSV use labels 1, …, p+1. Their ranks are lexicographically ordered one-line permutations of this action. Ordered direct products rank the disjoint union of the factor actions in the specified order. Cyclic wreath products use their natural imprimitive block action. UT(n,p) uses the left regular action in lexicographically ordered coordinates, listing the strict upper entries by increasing superdiagonal and then increasing row. The inspector and group CSV show coordinates for compactly represented groups.</p><p>Each next row is the rank of φ applied to the preceding row with indices reduced modulo n. Grayscale intensity = (rank−1)/(n−1), rounded to one of 256 intensities; the trivial group is black.</p><p>The Latin test requires each row and each column to contain every rank exactly once. The pandiagonal test additionally checks both directions of all n cyclic broken diagonals. Both tests are performed only for a square matrix.</p><p>Repetition includes the initial state and one additional transition beyond the displayed rows. If a state repeats, the cycle length and the number of initial transient rows are reported.</p></details>
+<details class="help"><summary>Mathematical definitions</summary><p>Reference ranks are the original, fixed enumeration. With the default ordering the initial row is 1, 2, …, n. Coordinate LEX compares tuples left to right; COLEX compares right to left; custom priority compares coordinates in the entered order. Coordinate tuples are exponents for cyclic factors, (i,e) for dihedral/dicyclic groups, (x,y,z) for Heisenberg groups (z is central), (a,b) for affine maps, matrix entries for GL/SL and UT, factor ranks for ordered direct products, and (shift, base exponents) for wreath products. Other permutation presets use one-line permutation coordinates. Coordinate LEX can differ from the original identity-first or natural-action enumeration. Standard permutation presets rank one-line permutations lexicographically. Elementary abelian and direct cyclic products use disjoint cycles on successive blocks. Quaternion, Heisenberg and matrix groups use an identity-first coordinate enumeration and its left regular permutation representation (whose first image determines lexicographic rank). Dihedral and affine presets use their natural permutation actions. PSL(2,p) and PGL(2,p) act on the projective line with points 0, 1, …, p−1, ∞ in that order; the inspector and permutation CSV use labels 1, …, p+1. Their ranks are lexicographically ordered one-line permutations of this action. Ordered direct products rank the disjoint union of the factor actions in the specified order. Cyclic wreath products use their natural imprimitive block action. UT(n,p) uses the left regular action in lexicographically ordered coordinates, listing the strict upper entries by increasing superdiagonal and then increasing row. The inspector and group CSV show coordinates for compactly represented groups.</p><p>Each next row is the fixed reference rank of φ applied to the preceding row with indices reduced modulo n. Grayscale intensity = (reference rank−1)/(n−1), rounded to one of 256 intensities; the trivial group is black. Matrix CSV uses these same one-based reference ranks. Group CSV gives each reference rank, its element and one-based initial position for the generated experiment.</p><p>The Latin test requires each row and each column to contain every rank exactly once. The pandiagonal test additionally checks both directions of all n cyclic broken diagonals. Both tests are performed only for a square matrix.</p><p>Repetition includes the initial state and one additional transition beyond the displayed rows. If a state repeats, the cycle length and the number of initial transient rows are reported.</p></details>
 </section>
 </main>
-<footer>Version 2.2 · All computation happens in your browser. No server, installation, or internet connection is required.</footer>
+<footer>Version 2.3 · All computation happens in your browser. No server, installation, or internet connection is required.</footer>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -119,7 +129,7 @@ function elementary(p,k){
  const inverses=Uint16Array.from({length:n},(_,a)=>digitPower(a,-1));
  const inv=a=>inverses[a];
  const pow=(a,m)=>{if(m===-1)return inv(a);if(m===1)return a;if(m===0)return 0;if(!Number.isSafeInteger(m)||Math.abs(m)>1_000_000)fail("Invalid exponent.");return digitPower(a,m)};
- return {n,d:p*k,name:"(C_"+p+")^"+k,mul,inv,pow,perm:r=>{let arr=[],f=p**(k-1);for(let j=0;j<k;j++){let x=Math.floor(r/f)%p;for(let i=0;i<p;i++)arr.push(j*p+(i+x)%p+1);f/=p}return arr}};
+ return {n,d:p*k,name:"(C_"+p+")^"+k,mul,inv,pow,orderCoords:r=>Array.from({length:k},(_,i)=>Math.floor(r/p**(k-1-i))%p),orderLabels:Array.from({length:k},(_,i)=>"exponent "+(i+1)),perm:r=>{let arr=[],f=p**(k-1);for(let j=0;j<k;j++){let x=Math.floor(r/f)%p;for(let i=0;i<p;i++)arr.push(j*p+(i+x)%p+1);f/=p}return arr}};
 }
 // Compact group arithmetic: avoid building degree-n permutations for each multiplication.
 // For rank-based regular representations, left multiplication sends the first
@@ -132,16 +142,16 @@ function directCyclic(factors){
  const mul=(a,b)=>{let r=0;for(let i=0;i<factors.length;i++)r+=mod(Math.floor(a/strides[i])+Math.floor(b/strides[i]),factors[i])*strides[i];return r};
  const inv=a=>encode(digits(a).map(x=>-x));
  const pow=(a,k)=>{if(!Number.isSafeInteger(k)||Math.abs(k)>1_000_000)fail("Invalid exponent.");return encode(digits(a).map((x,i)=>x*mod(k,factors[i])))};
- return {n,d:factors.reduce((a,b)=>a+b,0),name:factors.map(f=>"C_"+f).join(" × "),mul,inv,pow,describe:r=>"("+digits(r).join(", ")+")",representation:"disjoint-cycle action; coordinate tuple",exportLabel:"cycle exponents",perm:r=>{let out=[],offset=0;digits(r).forEach((x,i)=>{let f=factors[i];for(let j=0;j<f;j++)out.push(offset+mod(j+x,f)+1);offset+=f});return out}};
+ return {n,d:factors.reduce((a,b)=>a+b,0),name:factors.map(f=>"C_"+f).join(" × "),mul,inv,pow,orderCoords:digits,orderLabels:factors.map((_,i)=>"exponent "+(i+1)),describe:r=>"("+digits(r).join(", ")+")",representation:"disjoint-cycle action; coordinate tuple",exportLabel:"cycle exponents",perm:r=>{let out=[],offset=0;digits(r).forEach((x,i)=>{let f=factors[i];for(let j=0;j<f;j++)out.push(offset+mod(j+x,f)+1);offset+=f});return out}};
 }
 function dihedral(n){
  const rank=(r,e)=>2*mod(r,n)+(e^(r>0&&r<n-1?1:0));
  const rotation=a=>Math.floor(a/2),reflection=a=>(a%2)^(rotation(a)>0&&rotation(a)<n-1?1:0);
  const mul=(a,b)=>rank(mod(rotation(a)+(reflection(a)?-rotation(b):rotation(b)),n),reflection(a)^reflection(b));
  const inv=a=>rank(mod(reflection(a)?rotation(a):-rotation(a),n),reflection(a));
- return {n:2*n,d:n,name:"D_"+n,mul,inv,pow:powerOp(mul,inv),describe:a=>"r^"+rotation(a)+(reflection(a)?" s":""),representation:"natural lexicographic permutation action; r^i s^e",exportLabel:"dihedral coordinate",perm:a=>Array.from({length:n},(_,j)=>mod(rotation(a)+(reflection(a)?-j:j),n)+1)};
+ return {n:2*n,d:n,name:"D_"+n,mul,inv,pow:powerOp(mul,inv),orderCoords:a=>[rotation(a),reflection(a)],orderLabels:["i","e"],describe:a=>"r^"+rotation(a)+(reflection(a)?" s":""),representation:"natural lexicographic permutation action; r^i s^e",exportLabel:"dihedral coordinate",perm:a=>Array.from({length:n},(_,j)=>mod(rotation(a)+(reflection(a)?-j:j),n)+1)};
 }
-function regularGroup(name,elems,identityTuple,product,inverse){
+function regularGroup(name,elems,identityTuple,product,inverse,labels){
  const key=x=>x.join(","),identityKey=key(identityTuple);
  elems.sort((a,b)=>key(a)===key(b)?0:key(a)===identityKey?-1:key(b)===identityKey?1:permCompare(a,b));
  const n=elems.length;if(n>LIMIT)fail("Group order exceeds "+LIMIT+".");
@@ -152,11 +162,11 @@ function regularGroup(name,elems,identityTuple,product,inverse){
  const mul=(a,b)=>{let z=a*n+b;if(cache&&cache[z]>=0)return cache[z];let v=rawmul(a,b);if(v===undefined)fail("Internal group product outside enumeration.");if(cache)cache[z]=v;return v};
  const inverses=elems.map(x=>map.get(key(inverse(x))));if(inverses.some(x=>x===undefined))fail("Internal inverse outside enumeration.");
  const inv=a=>inverses[a];
- return {n,d:n,name,mul,inv,pow:powerOp(mul,inv),describe:a=>"("+elems[a].join(", ")+")",representation:"identity-first coordinates; lexicographic left regular action",exportLabel:"coordinate tuple",perm:a=>Array.from({length:n},(_,j)=>mul(a,j)+1)};
+ return {n,d:n,name,mul,inv,pow:powerOp(mul,inv),orderCoords:a=>elems[a],orderLabels:labels,describe:a=>"("+elems[a].join(", ")+")",representation:"identity-first coordinates; lexicographic left regular action",exportLabel:"coordinate tuple",perm:a=>Array.from({length:n},(_,j)=>mul(a,j)+1)};
 }
 function quaternion(m){
  const list=[];for(let i=0;i<2*m;i++)for(let e=0;e<2;e++)list.push([i,e]);
- return regularGroup((m&(m-1))===0?"Q_"+(4*m):"Dic_"+m,list,[0,0],([a,e],[b,f])=>[mod(a+(e?-b:b)+m*e*f,2*m),e^f],([a,e])=>[mod(e?a+m:-a,2*m),e]);
+ return regularGroup((m&(m-1))===0?"Q_"+(4*m):"Dic_"+m,list,[0,0],([a,e],[b,f])=>[mod(a+(e?-b:b)+m*e*f,2*m),e^f],([a,e])=>[mod(e?a+m:-a,2*m),e],["i","e"]);
 }
 function fieldInverse(a,p){for(let x=1;x<p;x++)if(mod(a*x,p)===1)return x;fail("Zero has no field inverse.");}
 function affine(p){
@@ -167,16 +177,16 @@ function affine(p){
  const mul=(i,j)=>{let [a,b]=list[i],[c,d]=list[j];return map.get([mod(a*c,p),mod(a*d+b,p)].join(","))};
  const invs=list.map(([a,b])=>{let c=fieldInverse(a,p);return map.get([c,mod(-c*b,p)].join(","))});
  const inv=i=>invs[i];
- return {n,d:p,name:"AGL(1,"+p+")",mul,inv,pow:powerOp(mul,inv),describe:i=>"x ↦ "+list[i][0]+"x + "+list[i][1],representation:"natural lexicographic affine action",exportLabel:"affine function",perm:i=>Array.from({length:p},(_,x)=>mod(list[i][0]*x+list[i][1],p)+1)};
+ return {n,d:p,name:"AGL(1,"+p+")",mul,inv,pow:powerOp(mul,inv),orderCoords:i=>list[i],orderLabels:["a","b"],describe:i=>"x ↦ "+list[i][0]+"x + "+list[i][1],representation:"natural lexicographic affine action",exportLabel:"affine function",perm:i=>Array.from({length:p},(_,x)=>mod(list[i][0]*x+list[i][1],p)+1)};
 }
 function heisenberg(p){
  const list=[];for(let a=0;a<p;a++)for(let b=0;b<p;b++)for(let c=0;c<p;c++)list.push([a,b,c]);
- return regularGroup("UT(3,"+p+")",list,[0,0,0],([a,b,c],[d,e,f])=>[mod(a+d,p),mod(b+e,p),mod(c+f+a*e,p)],([a,b,c])=>[mod(-a,p),mod(-b,p),mod(a*b-c,p)]);
+ return regularGroup("UT(3,"+p+")",list,[0,0,0],([a,b,c],[d,e,f])=>[mod(a+d,p),mod(b+e,p),mod(c+f+a*e,p)],([a,b,c])=>[mod(-a,p),mod(-b,p),mod(a*b-c,p)],["x","y","z (central)"]);
 }
 function matrixGroup(p,special){
  const n=special?p*(p*p-1):(p*p-1)*(p*p-p);if(n>LIMIT)fail("Group order "+n+" exceeds "+LIMIT+".");
  const list=[];for(let a=0;a<p;a++)for(let b=0;b<p;b++)for(let c=0;c<p;c++)for(let d=0;d<p;d++){let det=mod(a*d-b*c,p);if(special?det===1:det!==0)list.push([a,b,c,d])}
- return regularGroup((special?"SL":"GL")+"(2,"+p+")",list,[1,0,0,1],([a,b,c,d],[e,f,g,h])=>[mod(a*e+b*g,p),mod(a*f+b*h,p),mod(c*e+d*g,p),mod(c*f+d*h,p)],([a,b,c,d])=>{let x=fieldInverse(mod(a*d-b*c,p),p);return [mod(d*x,p),mod(-b*x,p),mod(-c*x,p),mod(a*x,p)]});
+ return regularGroup((special?"SL":"GL")+"(2,"+p+")",list,[1,0,0,1],([a,b,c,d],[e,f,g,h])=>[mod(a*e+b*g,p),mod(a*f+b*h,p),mod(c*e+d*g,p),mod(c*f+d*h,p)],([a,b,c,d])=>{let x=fieldInverse(mod(a*d-b*c,p),p);return [mod(d*x,p),mod(-b*x,p),mod(-c*x,p),mod(a*x,p)]},["a₁₁","a₁₂","a₂₁","a₂₂"]);
 }
 function projectiveSpecialLinear(p){
  const expected=p*(p*p-1)/(p===2?1:2), degree=p+1;
@@ -236,7 +246,7 @@ function orderedDirectProduct(groups){
  const mul=(a,b)=>groups.reduce((r,G,i)=>r+G.mul(digit(a,i),digit(b,i))*strides[i],0);
  const inv=a=>groups.reduce((r,G,i)=>r+G.inv(digit(a,i))*strides[i],0);
  const perm=r=>{let out=[],offset=0;groups.forEach((G,i)=>{out.push(...G.perm(digit(r,i)).map(v=>v+offset));offset+=G.d});return out};
- return {n,d:groups.reduce((a,G)=>a+G.d,0),name:groups.map(G=>G.name).join(" × "),mul,inv,pow:powerOp(mul,inv),perm,representation:"ordered disjoint union of factor permutation actions; mixed-radix lexicographic rank"};
+ return {n,d:groups.reduce((a,G)=>a+G.d,0),name:groups.map(G=>G.name).join(" × "),mul,inv,pow:powerOp(mul,inv),orderCoords:r=>groups.map((_,i)=>digit(r,i)),orderLabels:groups.map((_,i)=>"factor "+(i+1)+" reference rank"),perm,representation:"ordered disjoint union of factor permutation actions; mixed-radix lexicographic rank"};
 }
 function directProductFactor(token){
  const t=token.trim().replace(/\s+/g,"").toUpperCase();
@@ -266,7 +276,7 @@ function cyclicWreath(m,k){
  const mul=(a,b)=>{const u=vec(a),v=vec(b),l=shift(b);let r=mod(shift(a)+l,k)*base;for(let i=0;i<k;i++)r+=mod(v[i]+u[(i+l)%k],m)*strides[i];return r};
  const inv=a=>{const u=vec(a),l=mod(-shift(a),k);let r=l*base;for(let i=0;i<k;i++)r+=mod(-u[(i+l)%k],m)*strides[i];return r};
  const perm=a=>{const u=vec(a),l=shift(a);return Array.from({length:m*k},(_,j)=>{const b=Math.floor(j/m),x=j%m;return mod(b+l,k)*m+mod(x+u[b],m)+1})};
- return {n,d:m*k,name:"C_"+m+" wr C_"+k,mul,inv,pow:powerOp(mul,inv),perm,representation:"natural imprimitive action on ordered cyclic blocks; lexicographic permutation ranks"};
+ return {n,d:m*k,name:"C_"+m+" wr C_"+k,mul,inv,pow:powerOp(mul,inv),orderCoords:r=>[shift(r),...vec(r)],orderLabels:["shift",...Array.from({length:k},(_,i)=>"base exponent "+(i+1))],perm,representation:"natural imprimitive action on ordered cyclic blocks; lexicographic permutation ranks"};
 }
 function unitriangular(k,p){
  const positions=[];for(let gap=1;gap<k;gap++)for(let i=0;i+gap<k;i++)positions.push([i,i+gap]);
@@ -278,7 +288,7 @@ function unitriangular(k,p){
  const products=positions.map(([i,j])=>Array.from({length:j-i-1},(_,h)=>[index[i][i+h+1],index[i+h+1][j]]));
  const mul=(a,b)=>{const u=digits[a],v=digits[b];let r=0;for(let q=0;q<count;q++){let z=u[q]+v[q];for(const [s,t] of products[q])z+=u[s]*v[t];r+=mod(z,p)*strides[q]}return r};
  const inv=a=>{const u=digits[a],v=Array(count).fill(0);let r=0;for(let q=0;q<count;q++){let z=-u[q];for(const [s,t] of products[q])z-=u[s]*v[t];v[q]=mod(z,p);r+=v[q]*strides[q]}return r};
- return {n,d:n,name:"UT("+k+","+p+")",mul,inv,pow:powerOp(mul,inv),perm:r=>Array.from({length:n},(_,i)=>mul(r,i)+1),describe:r=>"("+digits[r].join(", ")+")",exportLabel:"upper entries by increasing superdiagonal",representation:"identity-first superdiagonal coordinates; lexicographic left regular action"};
+ return {n,d:n,name:"UT("+k+","+p+")",mul,inv,pow:powerOp(mul,inv),orderCoords:r=>digits[r],orderLabels:k===3?["x","y","z (central)"]:positions.map(([i,j])=>"entry ("+(i+1)+","+(j+1)+")"),perm:r=>Array.from({length:n},(_,i)=>mul(r,i)+1),describe:r=>"("+digits[r].join(", ")+")",exportLabel:"upper entries by increasing superdiagonal",representation:"identity-first superdiagonal coordinates; lexicographic left regular action"};
 }
 const STANDARD={
  pgl2:{min:2,max:13,value:7,label:"Prime p",hint:"PGL(2,p), order p(p²−1). Supported primes: 2, 3, 5, 7, 11, 13. Natural action on the projective line (degree p+1)."},
@@ -354,9 +364,34 @@ function analyze(M,n,rows,repeat){
  if(latin)for(let i=0;i<n;i++){if(!unique(j=>M[j*n+mod(i+j,n)])||!unique(j=>M[j*n+mod(i-j,n)])){pan=false;break}}else pan=false;
  return {latin,pan,repeat}
 }
-function generate(G,rows,rule){
+// Fixed reference IDs remain the inputs to all group operations and the palette.
+function initialOrdering(G,mode="original",priorityText=""){
+ const row=Uint16Array.from({length:G.n},(_,i)=>i);
+ if(mode==="original")return {row,label:"LEX (original reference ranking)",tag:"lex"};
+ const coords=Array.from(row,r=>G.orderCoords?G.orderCoords(r):G.perm(r));
+ const count=coords[0].length, labels=G.orderLabels||Array.from({length:count},(_,i)=>(G.orderCoords?"coordinate ":"permutation position ")+(i+1));
+ let priority=Array.from({length:count},(_,i)=>i);
+ if(mode==="colex")priority.reverse();
+ else if(mode==="custom"){
+   const tokens=priorityText.trim().split(/[,\s]+/).filter(Boolean);
+   if(tokens.some(v=>!/^\d+$/.test(v)))fail("Coordinate priority must contain integer indices.");
+   priority=tokens.map(v=>Number(v)-1);
+   if(priority.length!==count||new Set(priority).size!==count||priority.some(v=>v<0||v>=count))fail("Enter each coordinate index 1 to "+count+" exactly once (highest priority first).");
+ }else if(mode!=="coordinateLex")fail("Unknown initial ordering.");
+ row.sort((a,b)=>{for(const i of priority){const diff=coords[a][i]-coords[b][i];if(diff)return diff}return a-b});
+ const title=mode==="colex"?"COLEX":mode==="coordinateLex"?"Coordinate LEX":"Custom priority";
+ const display=priority.length<=12?priority.map(i=>labels[i]).join(" → "):priority.map(i=>i+1).join(",");
+ return {row,label:title+" ("+display+")",tag:mode==="colex"?"colex":mode==="coordinateLex"?"coordinate_lex":"priority_"+priority.map(i=>i+1).join("-")};
+}
+function orderingControls(){
+ const t=$("preset").value,mode=$("ordering").value;
+ $("priorityControls").classList.toggle("hidden",mode!=="custom");
+ const hints={heisenberg:"1 = x, 2 = y, 3 = z (central). COLEX = 3,2,1; try 3,1,2 too.",quaternion:"1 = rotation exponent i, 2 = coset bit e. COLEX puts cosets in contiguous blocks.",dihedral:"1 = rotation exponent i, 2 = reflection bit e. Original LEX uses the natural permutation action.",elementary:"Coordinates are exponents of the successive cyclic factors (1 to k).",cyclic:"One exponent coordinate only: LEX and COLEX coincide.",abelian:"Coordinates are exponents of the cyclic factors in their entered order.",directproduct:"Coordinates are the fixed ranks of the factors in their entered order.",wreath:"Coordinate 1 is the block shift, followed by base exponents.",affine:"1 = multiplier a, 2 = translation b. Original LEX uses the natural affine action.",gl2:"Coordinates 1–4 are matrix entries in row-major order.",sl2:"Coordinates 1–4 are matrix entries in row-major order.",unitriangular:"Coordinates are upper entries by increasing superdiagonal, then row. UT(3,p): 1=x, 2=y, 3=z."};
+ $("orderingHint").textContent=hints[t]||"Coordinates are the positions of the one-line permutation (1 to its degree).";
+}
+function generate(G,rows,rule,initial=initialOrdering(G).row){
  let n=G.n;if(n*rows>MAXCELLS)fail("Matrix exceeds "+MAXCELLS.toLocaleString()+" cells.");
- let M=new Uint16Array(n*rows),row=Uint16Array.from({length:n},(_,i)=>i),seen=new Map(),repeat=null;
+ let M=new Uint16Array(n*rows),row=initial.slice(),seen=new Map(),repeat=null;
  for(let t=0;t<=rows;t++){if(repeat===null){let key=rowKey(row);if(seen.has(key))repeat={start:seen.get(key),period:t-seen.get(key),at:t};else seen.set(key,t)}
  if(t===rows)break;M.set(row,t*n);row=nextRow(row,G,rule)}
  return {M,...analyze(M,n,rows,repeat)}
@@ -375,15 +410,15 @@ function draw(){if(!result)return;let {n}=group,rows=result.rows,canvas=$("canva
 }
 const show=x=>x===null?"N/A":x?"Yes":"No";
 function status(msg,error=false){$("status").textContent=msg;$("status").classList.toggle("error",error)}
-function run(){const btn=$("run");btn.disabled=true;status("Computing…");setTimeout(()=>{try{let t=performance.now(),G=getGroup(),rows=$("rows").value.trim()?int($("rows").value,1,4096,"Rows"):G.n,rule=$("ruleMode").value==="word"?compileWord($("rule").value,G,selectedNeighborhood()):compileScript($("rule").value,G);let data=generate(G,rows,rule);group=G;matrix=data.M;result={...data,rows};$("mOrder").textContent=G.n.toLocaleString();$("mSize").textContent=rows+" × "+G.n;$("mLatin").textContent=show(data.latin);$("mPan").textContent=show(data.pan);$("description").textContent=G.name+" · permutation degree "+G.d+" · "+(G.representation||"right-to-left composition");$("repeat").textContent=data.repeat?"Period "+data.repeat.period+"; transient "+data.repeat.start+" row(s). First repeated state at t = "+data.repeat.at+".":"No repeated state detected through t = "+rows+".";draw();for(let id of ["png","csv","ranks"])$(id).disabled=false;status("Generated "+(G.n*rows).toLocaleString()+" cells in "+((performance.now()-t)/1000).toFixed(2)+" s.");}catch(e){status(e.message,true)}finally{btn.disabled=false}},20)}
+function run(){const btn=$("run");btn.disabled=true;status("Computing…");setTimeout(()=>{try{let t=performance.now(),G=getGroup(),rows=$("rows").value.trim()?int($("rows").value,1,4096,"Rows"):G.n,rule=$("ruleMode").value==="word"?compileWord($("rule").value,G,selectedNeighborhood()):compileScript($("rule").value,G);let ordering=initialOrdering(G,$("ordering").value,$("priority").value),data=generate(G,rows,rule,ordering.row);group=G;matrix=data.M;result={...data,rows,ordering};$("mOrder").textContent=G.n.toLocaleString();$("mSize").textContent=rows+" × "+G.n;$("mLatin").textContent=show(data.latin);$("mPan").textContent=show(data.pan);$("description").textContent=G.name+" · permutation degree "+G.d+" · "+(G.representation||"right-to-left composition")+" · Initial order: "+ordering.label+" · Fixed reference ranks/colors";$("repeat").textContent=data.repeat?"Period "+data.repeat.period+"; transient "+data.repeat.start+" row(s). First repeated state at t = "+data.repeat.at+".":"No repeated state detected through t = "+rows+".";draw();for(let id of ["png","csv","ranks"])$(id).disabled=false;status("Generated "+(G.n*rows).toLocaleString()+" cells in "+((performance.now()-t)/1000).toFixed(2)+" s.");}catch(e){status(e.message,true)}finally{btn.disabled=false}},20)}
 function download(blob,name){let url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-$("png").onclick=()=>{$("canvas").toBlob(b=>{if(b)download(b,"gca_"+group.n+"x"+result.rows+".png")},"image/png")};
-$("csv").onclick=()=>{let chunks=[];for(let i=0;i<result.rows;i++)chunks.push(Array.from(matrix.subarray(i*group.n,(i+1)*group.n),x=>x+1).join(",")+"\n");download(new Blob(chunks,{type:"text/csv"}),"gca_matrix_"+group.n+"x"+result.rows+".csv")};
-$("ranks").onclick=()=>{let chunks=["rank,"+(group.exportLabel?"element":"permutation")+"\n"];for(let i=0;i<group.n;i++){let v=group.describe?group.describe(i):group.perm(i).join(" ");chunks.push((i+1)+',"'+v.replace(/"/g,'""')+'"\n')}download(new Blob(chunks,{type:"text/csv"}),"gca_group_"+group.n+".csv")};
+$("png").onclick=()=>{$("canvas").toBlob(b=>{if(b)download(b,"gca_"+group.n+"x"+result.rows+"_"+result.ordering.tag+".png")},"image/png")};
+$("csv").onclick=()=>{let chunks=[];for(let i=0;i<result.rows;i++)chunks.push(Array.from(matrix.subarray(i*group.n,(i+1)*group.n),x=>x+1).join(",")+"\n");download(new Blob(chunks,{type:"text/csv"}),"gca_matrix_"+group.n+"x"+result.rows+"_"+result.ordering.tag+".csv")};
+$("ranks").onclick=()=>{let pos=new Uint16Array(group.n);result.ordering.row.forEach((rank,j)=>pos[rank]=j+1);let chunks=["rank,"+(group.exportLabel?"element":"permutation")+",initial_position\n"];for(let i=0;i<group.n;i++){let v=group.describe?group.describe(i):group.perm(i).join(" ");chunks.push((i+1)+',"'+v.replace(/"/g,'""')+'",'+pos[i]+"\n")}download(new Blob(chunks,{type:"text/csv"}),"gca_group_"+group.n+"_"+result.ordering.tag+".csv")};
 $("canvas").onpointermove=e=>{if(!result)return;let r=e.target.getBoundingClientRect(),j=Math.min(group.n-1,Math.max(0,Math.floor((e.clientX-r.left)*group.n/r.width))),i=Math.min(result.rows-1,Math.max(0,Math.floor((e.clientY-r.top)*result.rows/r.height))),rank=matrix[i*group.n+j];$("inspect").textContent="Row "+(i+1)+" (t="+i+") · Column "+(j+1)+" · Rank "+(rank+1)+" · "+(group.describe?group.describe(rank):"["+group.perm(rank).join(" ")+"]")};
-$("canvas").onpointerleave=()=>{$("inspect").textContent="Hover over the image to see row, column, rank and group element."};
+$("canvas").onpointerleave=()=>{$("inspect").textContent="Hover over the image to see row, column, reference rank and group element."};
 function groupControls(reset=false){let t=$("preset").value;for(let id of ["elementary","abelian","custom","directproduct","wreath","unitriangular"])$(id).classList.toggle("hidden",t!==id);$("ordinary").classList.toggle("hidden",!STANDARD[t]);const hint=STANDARD[t];if(hint){let input=$("degree");input.min=hint.min;input.max=hint.max;$("degreeLabel").textContent=hint.label;if(reset||Number(input.value)<hint.min||Number(input.value)>hint.max)input.value=hint.value;$("degreeHelp").textContent=hint.hint}$("groupHint").textContent=t==="elementary"?"Elementary abelian, order pᵏ. Group order must not exceed 4,096.":t==="abelian"?"Independent cyclic factors with disjoint-cycle lexicographic ranking.":t==="custom"?"Custom generators: degree ≤64; generated group order ≤4,096.":""}
-$("preset").onchange=()=>groupControls(true);groupControls();
+$("preset").onchange=()=>{groupControls(true);orderingControls()};groupControls();$("ordering").onchange=orderingControls;orderingControls();
 
 let lastMode="word",savedWords={word:"a * b * c^-1",script:"return mul(mul(a,b),inv(c));"};
 $("ruleMode").onchange=()=>{savedWords[lastMode]=$("rule").value;lastMode=$("ruleMode").value;$("rule").value=savedWords[lastMode];$("wordhelp").classList.toggle("hidden",lastMode!=="word");$("neighborhoodControls").classList.toggle("hidden",lastMode!=="word");$("scripthelp").classList.toggle("hidden",lastMode!=="script");$("rule").rows=lastMode==="word"?2:4};
@@ -392,9 +427,10 @@ const ARTICLE_EXAMPLES={
  bin:["elementary",2,12,"a*b*c^-1"],tern:["elementary",3,7,"a*b*c^-1"],ternheap:["elementary",3,7,"a*b^-1*c"],
  s6:["symmetric",6,0,"a*b*c^-1"],s6swap:["symmetric",6,0,"b*a*c^-1"],s6heap:["symmetric",6,0,"a*b^-1*c"],
  a6:["alternating",6,0,"a*b*c^-1"],a6swap:["alternating",6,0,"b*a*c^-1"],a6heap:["alternating",6,0,"a*b^-1*c"],
- d2048:["dihedral",2048,0,"a*b*c^-1"]
+ d2048:["dihedral",2048,0,"a*b*c^-1"],
+ ut5lex:["heisenberg",5,0,"a*b*c^-1","original"],ut5colex:["heisenberg",5,0,"a*b*c^-1","colex"],ut5zxy:["heisenberg",5,0,"a*b*c^-1","custom","3,1,2"],dic6lex:["quaternion",6,0,"a*b*c^-1","original"],dic6colex:["quaternion",6,0,"a*b*c^-1","colex"]
 };
-$("articleExample").onchange=()=>{let ex=ARTICLE_EXAMPLES[$("articleExample").value];if(!ex)return;let [t,p,k,w]=ex;$("preset").value=t;groupControls(true);if(t==="elementary"){$("prime").value=p;$("power").value=k}else $("degree").value=p;if($("ruleMode").value!=="word"){$("ruleMode").value="word";$("ruleMode").onchange()}$("neighborhoodSize").value=3;renderNeighborhood(true);$("leftNeighbors").value=1;renderNeighborhood();$("rule").value=w;$("rows").value="";$("palette").value="gray";$("articleExample").value="";run()};
+$("articleExample").onchange=()=>{let ex=ARTICLE_EXAMPLES[$("articleExample").value];if(!ex)return;let [t,p,k,w,order="original",priority=""]=ex;$("preset").value=t;groupControls(true);if(t==="elementary"){$("prime").value=p;$("power").value=k}else $("degree").value=p;if($("ruleMode").value!=="word"){$("ruleMode").value="word";$("ruleMode").onchange()}$("neighborhoodSize").value=3;renderNeighborhood(true);$("leftNeighbors").value=1;renderNeighborhood();$("rule").value=w;$("rows").value="";$("palette").value="gray";$("ordering").value=order;$("priority").value=priority;orderingControls();$("articleExample").value="";run()};
 $("palette").onchange=draw;$("run").onclick=run;window.addEventListener("resize",draw);run();
 </script>
 </body>
